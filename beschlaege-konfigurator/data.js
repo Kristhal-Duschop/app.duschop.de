@@ -593,6 +593,32 @@
         serie: 'Bellagio'
     },
     {
+        id: 'stangengriff-rund-19-belbm8x8',
+        title: 'Stangengriff rund \u00d8 19 mm beidseitig',
+        handle: 'stangengriff-rund-19-mm-203-mm-lochabstand-belbm8x8',
+        kategorie: 'griff',
+        grifftyp: 'stangengriff',
+        glasdicken: '6\u201312 mm',
+        colors: ['chrom-poliert','edelstahl-gebuerstet','edelstahl-poliert','schwarz-matt','weiss-matt','graphit-poliert','graphit-matt','messing-poliert','messing-matt','bronze-matt','kupfer-poliert','kupfer-matt'],
+        price: '69,90',
+        priceMax: '85,90',
+        desc: 'Runder Stangengriff \u00d8 19 mm, Lochabstand 203 mm. 12 Oberfl\u00e4chen.',
+        serie: 'Bellagio'
+    },
+    {
+        id: 'handtuchhalter-eckig-belsq18x18',
+        title: 'Handtuchhalter eckig 19\u00d719 mm beidseitig, 457 mm',
+        handle: 'handtuchhalter-glastur-eckig-19x19-mm-457-mm-beidseitig-belsq18x18',
+        kategorie: 'griff',
+        grifftyp: 'stangengriff',
+        glasdicken: '6\u201312 mm',
+        colors: ['chrom-poliert','edelstahl-gebuerstet','edelstahl-poliert','schwarz-matt','weiss-matt','graphit-poliert','graphit-matt','messing-poliert','messing-matt','bronze-matt','kupfer-poliert','kupfer-matt'],
+        price: '119,90',
+        priceMax: '139,90',
+        desc: 'Handtuchhalter innen, langer Griff au\u00dfen. Lochabstand 457 mm. 12 Oberfl\u00e4chen.',
+        serie: 'Bellagio'
+    },
+    {
         id: 'griffstange-19-v2a',
         title: 'Edelstahl Griffstange \u00d8 19 mm beidseitig',
         handle: 'edelstahl-griffstange_19mm',
@@ -837,6 +863,8 @@
     'dusch-tuerknopf-v2a-101': 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/101.1.jpg?v=1776148443',
     'knopfgriff-rund-40mm-beidseitig-glasdusche': 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/8236ZNPVD22.jpg?v=1775900566',
     'duschgriff-stangengriff': 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/Griffstange_Crl_1.png?v=1767360153',
+    'stangengriff-rund-19-mm-203-mm-lochabstand-belbm8x8': 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/belbm8x8-ch.jpg?v=1796246375',
+    'handtuchhalter-glastur-eckig-19x19-mm-457-mm-beidseitig-belsq18x18': 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/belsq18x18-ch.jpg?v=1796246375',
     'edelstahl-griffstange_19mm': 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/53-schwarz_2.jpg?v=1772698908',
 
     // Griffmuscheln
