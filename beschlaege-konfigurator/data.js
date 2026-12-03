@@ -619,6 +619,32 @@
         serie: 'Bellagio'
     },
     {
+        id: 'handtuchhalter-rund-belbm18x18',
+        title: 'Handtuchhalter rund Ø 19 mm beidseitig, 457 mm',
+        handle: 'handtuchhalter-glastur-rund-19-mm-457-mm-beidseitig-belbm18x18',
+        kategorie: 'griff',
+        grifftyp: 'stangengriff',
+        glasdicken: '6–12 mm',
+        colors: ['chrom-poliert','edelstahl-gebuerstet','edelstahl-poliert','schwarz-matt','weiss-matt','graphit-poliert','graphit-matt','messing-poliert','messing-matt','bronze-matt','kupfer-poliert','kupfer-matt'],
+        price: '94,90',
+        priceMax: '114,90',
+        desc: 'Runder Handtuchhalter innen, langer Griff außen. Lochabstand 457 mm. 12 Oberflächen.',
+        serie: 'Bellagio'
+    },
+    {
+        id: 'handtuchhalter-eckig-einseitig-belsq18',
+        title: 'Handtuchhalter eckig 19×19 mm einseitig, 457 mm',
+        handle: 'handtuchhalter-glastur-eckig-19x19-mm-457-mm-einseitig-belsq18',
+        kategorie: 'griff',
+        grifftyp: 'stangengriff',
+        glasdicken: '6–12 mm',
+        colors: ['chrom-poliert','edelstahl-gebuerstet','edelstahl-poliert','schwarz-matt','weiss-matt','graphit-poliert','graphit-matt','messing-poliert','messing-matt','bronze-matt','kupfer-poliert','kupfer-matt'],
+        price: '79,90',
+        priceMax: '94,90',
+        desc: 'Handtuchhalter nur auf einer Glasseite, gegehrte Ecken. Lochabstand 457 mm. 12 Oberflächen.',
+        serie: 'Bellagio'
+    },
+    {
         id: 'griffstange-19-v2a',
         title: 'Edelstahl Griffstange \u00d8 19 mm beidseitig',
         handle: 'edelstahl-griffstange_19mm',
@@ -865,6 +891,8 @@
     'duschgriff-stangengriff': 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/Griffstange_Crl_1.png?v=1767360153',
     'stangengriff-rund-19-mm-203-mm-lochabstand-belbm8x8': 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/belbm8x8-ch.jpg?v=1796246375',
     'handtuchhalter-glastur-eckig-19x19-mm-457-mm-beidseitig-belsq18x18': 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/belsq18x18-ch.jpg?v=1796246375',
+    'handtuchhalter-glastur-rund-19-mm-457-mm-beidseitig-belbm18x18': 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/belbm18x18-ch.jpg?v=1796287168',
+    'handtuchhalter-glastur-eckig-19x19-mm-457-mm-einseitig-belsq18': 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/belsq18-ch.jpg?v=1796287169',
     'edelstahl-griffstange_19mm': 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/53-schwarz_2.jpg?v=1772698908',
 
     // Griffmuscheln
