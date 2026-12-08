@@ -198,16 +198,16 @@
     artNr: '4269-G86',
     handle: 'dusch-turdichtung-gebogen-fur-viertelkreisdusche-fur-5-u-6-mm-glasstarke-mit-kurzer-abtropfleiste-und-kurzer-lippe-nach-unten-4269-g86',
     image: 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/4269neu.jpg',
-    glass: [4, 5],
+    glass: [5, 6],
     gapMin: 6, gapMax: 9,
     form: 'viertelkreis',
-    priceFrom: 45.90,
+    priceFrom: 57.20,
     bestseller: false,
-    desc: 'Für Viertelkreisduschen mit dünnem 4–5 mm Glas. Kurze Abtropfleiste und kurze Dichtlippe nach unten.',
+    desc: 'Für Viertelkreisduschen mit dünnem 5–6 mm Glas. Kurze Abtropfleiste und kurze Dichtlippe nach unten.',
     lengths: 'ca. 86 cm (vorgebogen)',
     variants: {
-      '4': 52830762467651,
-      '5': 52830762434883
+      '5': 52830762434883,
+      '6': 52830762467651
     }
   }
 ];
