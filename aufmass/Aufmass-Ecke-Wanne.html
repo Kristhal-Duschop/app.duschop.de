@@ -69,7 +69,7 @@
   .doctag .t2{font-size:14px;font-weight:700;color:var(--accent);}
 
   h1.title{font-size:20px;margin:7px 0 1px;}
-  .sub{font-size:11px;color:var(--muted);margin:0 0 6px;}
+  .sub{font-size:12px;color:var(--muted);margin:0 0 6px;}
 
   .row{display:flex;gap:10px;flex-wrap:wrap;}
   .fld{flex:1;min-width:120px;}
@@ -79,7 +79,7 @@
     font:600 12px/1.6 "Segoe UI",sans-serif;color:#111;padding:1px 2px;}
   .fld input:focus{outline:none;border-bottom:2px solid var(--accent);}
 
-  .band{border-radius:6px;padding:6px 11px;margin:4px 0;font-size:10.5px;}
+  .band{border-radius:6px;padding:6px 11px;margin:4px 0;font-size:12px;}
   .band.pre{background:var(--warn-soft);border:1px solid #E7C9A6;}
   .band.pre b{color:var(--warn);}
   .band .checks{display:flex;gap:16px;flex-wrap:wrap;margin-top:4px;}
@@ -93,7 +93,7 @@
   .yline input{width:62px;border:0;border-bottom:1px solid #444;text-align:center;
     font:600 12px/1 "Segoe UI";padding:2px 0;}
 
-  .sec{font-size:12px;font-weight:700;color:var(--accent);
+  .sec{font-size:14px;font-weight:700;color:var(--accent);
     margin:4px 0 1px;padding-left:8px;border-left:4px solid var(--accent);}
 
   .mf{width:100%;height:100%;border:1.3px solid var(--measure);border-radius:3px;
@@ -102,25 +102,25 @@
 
   .grid2{display:flex;gap:9px;}
   .card{flex:1;border:1px solid var(--line);border-radius:7px;padding:8px 11px;background:#fff;}
-  .card .ct{font-size:11px;font-weight:700;color:var(--accent);margin-bottom:5px;
+  .card .ct{font-size:12.5px;font-weight:700;color:var(--accent);margin-bottom:5px;
     display:flex;align-items:center;gap:7px;}
   .card .ct .opt{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:#333;font-size:10.5px;}
   .rc{appearance:none;-webkit-appearance:none;-moz-appearance:none;width:13px;height:13px;flex-shrink:0;border:1.4px solid var(--accent);border-radius:2px;background:#fff;margin:0;padding:0;cursor:pointer;position:relative;vertical-align:middle;}
   .rc:checked::after{content:"";position:absolute;left:3.5px;top:0px;width:4px;height:8px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);}
-  .minirow{display:flex;align-items:center;gap:6px;margin:2px 0;font-size:10px;color:#333;}
+  .minirow{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:11.5px;color:#333;}
   .minirow .lab{min-width:90px;color:var(--muted);}
   .minirow input.v{width:54px;border:1.3px solid var(--measure);border-radius:3px;
     text-align:center;font:600 11px/1 "Segoe UI";padding:3px 0;}
   .dirbox{display:inline-flex;align-items:center;gap:9px;flex-wrap:wrap;}
   .dirbox label{display:inline-flex;align-items:center;gap:5px;color:#333;}
-  .unit{color:var(--muted);font-size:10px;}
+  .unit{color:var(--muted);font-size:11px;}
   .colhead{font-size:10.5px;font-weight:700;color:var(--accent);margin:4px 0 1px;}
 
   .legend{background:var(--light);border:1px solid var(--line);border-radius:7px;
     padding:6px 10px;margin:5px 0;font-size:10px;color:#333;}
   .legend b{color:var(--accent);}
 
-  .sketch{border:1px solid var(--line);border-radius:7px;height:28px;position:relative;margin-top:4px;}
+  .sketch{border:1px solid var(--line);border-radius:7px;height:200px;position:relative;margin-top:4px;}
   .sketch .lab{position:absolute;top:6px;left:9px;font-size:10px;color:var(--muted);}
   .sketch textarea{position:absolute;inset:0;border:0;background:transparent;resize:none;
     padding:20px 10px 6px;font:400 11px/1.5 "Segoe UI";color:#111;width:100%;height:100%;}
@@ -137,6 +137,10 @@
     .sheet{margin:0;box-shadow:none;width:auto;min-height:auto;}
     .mf,.minirow input.v{outline:none;}
   }
+  .pb{break-before:page;}
+  .mrule{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .mrule .big{font-size:12px;font-weight:700;color:var(--measure);margin:2px 0 4px;}
+  .opt2{font-size:13px;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:6px;}
 </style>
 </head>
 <body>
@@ -162,7 +166,7 @@
   </div>
 
   <h1 class="title">Aufmaß Ecke mit Badewannenanschluss</h1>
-  <p class="sub">Eckdusche in der Raumecke mit zwei Glasseiten. Eine Seite steht auf dem Boden, die andere auf dem Rand der angrenzenden Badewanne. Bitte die roten Felder ausfüllen, alle Werte in Millimeter, genau gemessen, nicht gerundet.</p>
+  <p class="sub">Eckdusche in der Raumecke mit zwei Glasseiten. Eine Seite steht auf dem Boden, die andere auf dem Rand der angrenzenden Badewanne. So geht es: Felder in Rot ausfüllen, alle Werte in Millimeter, genau gemessen und nicht gerundet.</p>
 
   <div class="row">
     <div class="fld"><label>Kunde / Projekt</label><input type="text"></div>
@@ -183,8 +187,7 @@
 
   <!-- ============ KERNREGEL ============ -->
   <div class="band rule">
-    <b>Wichtig:</b> Bitte nur die fertige Situation so messen, wie sie ist.
-    <b>Ziehen Sie nichts ab</b> und rechnen Sie kein Spaltmaß ein. Die nötigen Abzüge für ein sauberes Schließen ermitteln wir. <b>Nur eine Scheibe ersetzen?</b> Dann die alte Scheibe ausmessen und „alte Scheibe“ dazuschreiben. <b>Dieses Blatt schicken Sie uns.</b> Ins Maßfeld im Shop gehört dagegen das fertige Glasmaß.
+    <b>1.</b> Messen Sie die fertige Dusche so, wie sie ist. <b>Ziehen Sie nichts ab</b>, die Abzüge rechnen wir. &nbsp;<b>2.</b> Nur eine Scheibe ersetzen? Dann die alte Scheibe ausmessen und „alte Scheibe“ dazuschreiben. &nbsp;<b>3.</b> Dieses Blatt schicken Sie uns. Im Shop tragen Sie dagegen das fertige Glasmaß ein.
   </div>
 
   <!-- ============ WAAGENLÄNGE Y ============ -->
@@ -236,9 +239,7 @@
 
     <!-- Y-Punkte -->
     <circle cx="130" cy="210" r="4" fill="#0F4C5C"/>
-    <text x="116" y="224" font-size="10" font-weight="700" fill="#0F4C5C">Y1</text>
     <circle cx="300" cy="55" r="4" fill="#0F4C5C"/>
-    <text x="305" y="51" font-size="10" font-weight="700" fill="#0F4C5C">Y2</text>
 
     <!-- Breite (vordere Glaslinie, Bodenseite) -->
     <line x1="130" y1="230" x2="192" y2="230" stroke="#1A1A1A" stroke-width="1" marker-start="url(#ar)"/>
@@ -292,29 +293,27 @@
   </svg>
 
   <p class="sub" style="margin:3px 0 0">
-    Breite ist die vordere Glaskante (Bodenseite), Tiefe die seitliche an der Wanne. Die Wannenseite steht höher, weil sie auf dem Rand sitzt. Y1 und Y2 sind die Wandanschlusspunkte.
+    Breite ist die vordere Glaskante (Bodenseite), Tiefe die seitliche an der Wanne. Die Wannenseite steht höher, weil sie auf dem Rand sitzt.
   </p>
 
   <!-- ============ HÖHE, LOT ============ -->
   <div class="sec">2 · Höhe und Lot der Wände</div>
   <div class="grid2">
     <div class="card">
-      <div class="ct">Glashöhe und Einrückmaß</div>
+      <div class="ct">Glashöhe und Maße oben</div>
       <div class="minirow"><span class="lab">Glashöhe</span>
         <input class="v" type="text"><span class="unit">mm ab Boden, gewünschte Oberkante</span></div>
       <div class="minirow"><span class="lab">Breite oben</span><input class="v" type="text"><span class="unit">· Tiefe oben</span><input class="v" type="text"><span class="unit">mm auf Glashöhe (Skizze = am Boden)</span></div>
-      <div class="minirow"><span class="lab">Einrückmaß</span>
-        <input class="v" type="text"><span class="unit">mm · bis Außenkante Glas, Standard 25</span></div>
       <div class="minirow"><span class="lab" style="color:var(--accent)">Hinweis</span>
         <span class="unit">Die Oberkante gilt für beide Seiten. Soll die Wannenseite anders hoch sein, bitte unten vermerken.</span></div>
     </div>
     <div class="card">
       <div class="ct">Stehen die Wände im Lot?</div>
-      <div class="colhead" style="margin-top:0">Rückwand <span style="font-weight:400;color:var(--muted)">(an Y2)</span></div>
+      <div class="colhead" style="margin-top:0">Rückwand</div>
       <div class="minirow"><span class="lab" style="min-width:54px">Spalt X</span>
         <input class="v" type="text"><span class="unit">mm</span>
         <span class="dirbox"><label><input type="radio" class="rc" name="grp_lot1"> zum Raum</label><label><input type="radio" class="rc" name="grp_lot1"> zur Wand</label><label><input type="radio" class="rc" name="grp_lot1"> gerade</label></span></div>
-      <div class="colhead">Seitenwand <span style="font-weight:400;color:var(--muted)">(an Y1)</span></div>
+      <div class="colhead">Seitenwand</div>
       <div class="minirow"><span class="lab" style="min-width:54px">Spalt X</span>
         <input class="v" type="text"><span class="unit">mm</span>
         <span class="dirbox"><label><input type="radio" class="rc" name="grp_lot2"> zum Raum</label><label><input type="radio" class="rc" name="grp_lot2"> zur Wand</label><label><input type="radio" class="rc" name="grp_lot2"> gerade</label></span></div>
@@ -322,41 +321,30 @@
   </div>
 
   <!-- ============ UNTERGRUND JE SEITE ============ -->
-  <div class="sec">3 · Wie steht das Glas unten? Je Seite ausfüllen.</div>
+  <div class="sec">3 · Bis wohin messen Sie unten? Je Seite.</div>
   <div class="grid2">
     <div class="card">
-      <div class="ct">Wannenseite · Glas auf dem Rand</div>
+      <div class="ct">Wannenseite · Glas auf dem Badewannenrand</div>
+      <div style="font-size:12px;font-weight:700;color:var(--measure);margin:2px 0 3px">Tiefe bis zur Außenkante des Badewannenrands messen.</div>
+      <div class="minirow" style="margin-top:0"><span class="lab" style="min-width:auto">Das Glas setzen wir 25 mm nach innen. Sie ziehen nichts ab.</span></div>
       <div class="minirow"><span class="lab">Randbreite</span>
         <input class="v" type="text"><span class="unit">mm · Aufstandsfläche fürs Glas</span></div>
       <div class="minirow"><span class="lab">Randhöhe</span>
         <input class="v" type="text"><span class="unit">mm über Boden (auch in Skizze B)</span></div>
-      <div class="minirow"><span class="lab">Rand waagerecht</span>
-        <span class="dirbox"><label><input type="radio" class="rc" name="grp_randw"> ja</label><label><input type="radio" class="rc" name="grp_randw"> nein</label></span></div>
-      <div class="minirow" style="margin:2px 0"><span class="lab" style="min-width:auto">wenn nein: Neigung X</span>
-        <input class="v" type="text"><span class="unit">mm</span>
-        <span class="lab" style="min-width:auto">· tiefere Seite</span><input class="v" type="text" style="width:84px"></div>
+      <div class="minirow"><span class="lab" style="min-width:auto">Rand schief? Spalt X</span><input class="v" type="text" style="width:48px"><span class="unit">mm</span></div>
     </div>
     <div class="card">
-      <div class="ct">Bodenseite · Glas auf dem Boden</div>
-      <div class="minirow"><span class="lab" style="min-width:auto">Gefälle zum Ablauf, parallel zur Tür?</span>
-        <span class="dirbox"><label><input type="radio" class="rc" name="grp_gef"> ja</label><label><input type="radio" class="rc" name="grp_gef"> nein</label></span></div>
+      <div class="ct">Bodenseite · Glas auf gefliestem Boden</div>
+      <div style="font-size:12px;font-weight:700;color:var(--measure);margin:2px 0 3px">Breite bis zur Fuge messen, an der das Gefälle beginnt.</div>
+      <div class="minirow" style="margin-top:0"><span class="lab" style="min-width:auto">Dort steht später die Außenkante des Glases.</span></div>
       <div class="minirow"><span class="lab">Breite Bodenseite</span><input class="v" type="text"><span class="unit">mm</span></div>
-      <div class="minirow" style="margin:2px 0"><span class="lab" style="min-width:auto">wenn ja: Neigung X</span>
-        <input class="v" type="text"><span class="unit">mm</span>
-        <span class="lab" style="min-width:auto">· tiefere Seite</span><input class="v" type="text" style="width:84px"></div>
-      <div class="minirow"><span class="lab" style="min-width:auto">Glas-Außenkante steht auf der Fuge:</span></div>
-      <div class="minirow" style="margin-top:0">
-        <span class="dirbox">
-          <label><input type="radio" class="rc" name="grp_fuge"> Innenkante</label>
-          <label><input type="radio" class="rc" name="grp_fuge"> Mitte</label>
-          <label><input type="radio" class="rc" name="grp_fuge"> Außenkante</label>
-        </span>
-      </div>
+      <div class="minirow"><span class="lab" style="min-width:auto">Fällt der Boden unter dem Glas?</span><span class="dirbox"><label><input type="radio" class="rc" name="grp_gef"> nein</label><label><input type="radio" class="rc" name="grp_gef"> ja</label></span></div>
+      <div class="minirow"><span class="lab" style="min-width:auto">wenn ja: Spalt X</span><input class="v" type="text" style="width:48px"><span class="unit">mm</span></div>
     </div>
   </div>
 
   <!-- ============ GLAS UND AUFTEILUNG ============ -->
-  <div class="sec">4 · Glas und Aufteilung</div>
+  <div class="sec pb">4 · Glas und Tür</div>
   <div class="grid2">
     <div class="card">
       <div class="ct">Glasdicke</div>
@@ -369,22 +357,22 @@
       <div class="minirow" style="margin:0"><span class="lab" style="min-width:auto;font-size:9.5px">600 mm an einer Wand, 800 an der anderen, Abstand messen.</span></div>
     </div>
     <div class="card">
-      <div class="ct">Tür oder Festteil? <span style="font-weight:400;color:var(--muted);font-size:9.5px">Anschlag von außen gesehen</span></div>
+      <div class="ct">Wo ist die Tür? <span style="font-weight:400;color:var(--muted);font-size:10.5px">von außen gesehen</span></div>
       <div class="minirow"><span class="lab">Bodenseite</span>
-        <span class="dirbox"><label><input type="radio" class="rc" name="grp_rolle1"> Tür DIN links</label><label><input type="radio" class="rc" name="grp_rolle1"> Tür DIN rechts</label><label><input type="radio" class="rc" name="grp_rolle1"> Festteil</label></span></div>
+        <span class="dirbox"><label><input type="radio" class="rc" name="grp_rolle1"> Tür, Bänder links</label><label><input type="radio" class="rc" name="grp_rolle1"> Tür, Bänder rechts</label><label><input type="radio" class="rc" name="grp_rolle1"> feste Scheibe</label></span></div>
       <div class="minirow"><span class="lab">Wannenseite</span>
-        <span class="dirbox"><label><input type="radio" class="rc" name="grp_rolle2"> Tür DIN links</label><label><input type="radio" class="rc" name="grp_rolle2"> Tür DIN rechts</label><label><input type="radio" class="rc" name="grp_rolle2"> Festteil</label></span></div>
-      <div class="minirow" style="margin:0"><span class="lab" style="min-width:auto;font-size:9.5px">Zwei Türen über Eck sind spiegelbildlich.</span></div>
-      <div class="minirow"><span class="lab">Schwallprofil</span>
+        <span class="dirbox"><label><input type="radio" class="rc" name="grp_rolle2"> Tür, Bänder links</label><label><input type="radio" class="rc" name="grp_rolle2"> Tür, Bänder rechts</label><label><input type="radio" class="rc" name="grp_rolle2"> feste Scheibe</label></span></div>
+      <div class="minirow" style="margin:0"><span class="lab" style="min-width:auto;font-size:9.5px">Zwei Türen über Eck: bitte jede Seite einzeln ankreuzen.</span></div>
+      <div class="minirow"><span class="lab" title="Leiste unten gegen Spritzwasser">Schwallprofil</span>
         <span class="dirbox" style="white-space:nowrap;flex-wrap:nowrap"><label><input type="radio" class="rc" name="grp_schwall"> neu</label><label><input type="radio" class="rc" name="grp_schwall"> nein</label><label><input type="radio" class="rc" name="grp_schwall"> vorhanden</label></span><input class="v" type="text" style="width:30px"><span class="unit" style="white-space:nowrap">mm hoch</span></div>
+      <div class="minirow" style="margin:0"><span class="lab" style="min-width:auto;font-size:10px">Schwallprofil = Leiste unten an der Tür gegen Spritzwasser. Stabistange = Haltestange oben zur Wand oder Decke.</span></div>
     </div>
   </div>
 
 
   <!-- ============ MESS-LEGENDE ============ -->
   <div class="legend">
-    <b>So messen Sie die Neigung:</b> Wasserwaage senkrecht an die Wand stellen und ins Lot bringen, am Ende den Spalt messen, das ist <b>X</b>. <b>Y</b> ist die Waagenlänge.
-    Für <b>Wannenrand oder Boden</b> die Waage flach auflegen und den Spalt am tieferen Ende messen. Richtung notieren, im Zweifel ein Foto mitschicken.
+    <b>Wand gerade?</b> Wasserwaage senkrecht an die Wand halten, ausrichten, oben oder unten den Spalt zur Wand messen, das ist <b>X</b>. Ausführlich mit Bildern: Anleitung „Neigungen messen“ auf duschop.de/pages/aufmass-vorlagen. Ein Foto mit angelegter Wasserwaage hilft uns sofort.
   </div>
 
   <!-- ============ ANMERKUNGEN ============ -->
@@ -396,6 +384,12 @@
     <textarea></textarea>
   </div>
 
+  <div class="sec">5 · Zurückschicken</div>
+  <div class="band pre" style="background:var(--light);border-color:var(--line)">
+    Blatt als <b>Foto oder Scan</b> an <b>info@duschop.de</b>, dazu drei Fotos: <b>die ganze Dusche</b>, <b>den Anschluss an der Wand</b>, <b>die angelegte Wasserwaage</b>.
+    Sie erhalten von uns eine <b>Zeichnung zur Freigabe</b>. Gefertigt wird erst nach Ihrer Bestätigung.
+  </div>
+
   <!-- ============ VERBINDLICHKEIT ============ -->
   <div class="commit">
     Ich habe selbst gemessen und die Maße geprüft. Mir ist bekannt, dass die Fertigung nach diesen Angaben erfolgt und die Verantwortung für die Richtigkeit beim Auftraggeber liegt.
@@ -404,7 +398,7 @@
   <!-- ============ FUSS ============ -->
   <div class="foot">
     <span>Kristhal Duschop · Tel. 09293 9339580 · info@duschop.de</span>
-    <span>Vor der Fertigung erhalten Sie eine Freigabezeichnung · zurück per Foto oder Scan</span>
+    <span>Aufmaß-Vorlagen und Anleitungen: duschop.de/pages/aufmass-vorlagen</span>
   </div>
 
 </div>
