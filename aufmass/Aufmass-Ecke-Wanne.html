@@ -304,7 +304,7 @@
         <input class="v" type="text"><span class="unit">mm ab Boden, gewünschte Oberkante</span></div>
       <div class="minirow"><span class="lab">Breite oben</span><input class="v" type="text"><span class="unit">· Tiefe oben</span><input class="v" type="text"><span class="unit">mm auf Glashöhe (Skizze = am Boden)</span></div>
       <div class="minirow"><span class="lab">Einrückmaß</span>
-        <input class="v" type="text"><span class="unit">mm · Außenkante Wanne bis Glas, Standard 25</span></div>
+        <input class="v" type="text"><span class="unit">mm · bis Außenkante Glas, Standard 25</span></div>
       <div class="minirow"><span class="lab" style="color:var(--accent)">Hinweis</span>
         <span class="unit">Die Oberkante gilt für beide Seiten. Soll die Wannenseite anders hoch sein, bitte unten vermerken.</span></div>
     </div>
@@ -366,7 +366,7 @@
       <div class="minirow" style="margin-top:4px;border-top:1px dashed var(--line);padding-top:4px">
         <span class="lab">Rechter Winkel</span><span class="unit">600 / 800 gemessen</span>
         <input class="v" type="text" style="width:52px"><span class="unit">mm, soll 1000</span></div>
-      <div class="minirow" style="margin:0"><span class="lab" style="min-width:auto;font-size:9.5px">600 mm an der einen Wand, 800 an der anderen, Abstand der Punkte messen.</span></div>
+      <div class="minirow" style="margin:0"><span class="lab" style="min-width:auto;font-size:9.5px">600 mm an einer Wand, 800 an der anderen, Abstand messen.</span></div>
     </div>
     <div class="card">
       <div class="ct">Tür oder Festteil? <span style="font-weight:400;color:var(--muted);font-size:9.5px">Anschlag von außen gesehen</span></div>
@@ -375,8 +375,11 @@
       <div class="minirow"><span class="lab">Wannenseite</span>
         <span class="dirbox"><label><input type="radio" class="rc" name="grp_rolle2"> Tür DIN links</label><label><input type="radio" class="rc" name="grp_rolle2"> Tür DIN rechts</label><label><input type="radio" class="rc" name="grp_rolle2"> Festteil</label></span></div>
       <div class="minirow" style="margin:0"><span class="lab" style="min-width:auto;font-size:9.5px">Zwei Türen über Eck sind spiegelbildlich.</span></div>
+      <div class="minirow"><span class="lab">Schwallprofil</span>
+        <span class="dirbox" style="white-space:nowrap;flex-wrap:nowrap"><label><input type="radio" class="rc" name="grp_schwall"> neu</label><label><input type="radio" class="rc" name="grp_schwall"> nein</label><label><input type="radio" class="rc" name="grp_schwall"> vorhanden</label></span><input class="v" type="text" style="width:30px"><span class="unit" style="white-space:nowrap">mm hoch</span></div>
     </div>
   </div>
+
 
   <!-- ============ MESS-LEGENDE ============ -->
   <div class="legend">
