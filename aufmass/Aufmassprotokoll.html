@@ -235,10 +235,9 @@
     </div>
     <div class="card">
       <div class="ct">Lot der Wände</div>
-      <div class="minirow"><span class="lab">Wand 1 · Spalt X</span><input class="v" type="text"><span class="unit">mm</span>
-        <span class="dirbox"><label><input type="radio" class="rc" name="grp_d5"> zum Raum</label><label><input type="radio" class="rc" name="grp_d5"> zur Wand</label><label><input type="radio" class="rc" name="grp_d5"> gerade</label></span></div>
-      <div class="minirow"><span class="lab">Wand 2 · Spalt X</span><input class="v" type="text"><span class="unit">mm</span>
-        <span class="dirbox"><label><input type="radio" class="rc" name="grp_d6"> zum Raum</label><label><input type="radio" class="rc" name="grp_d6"> zur Wand</label><label><input type="radio" class="rc" name="grp_d6"> gerade</label></span></div>
+      <div class="minirow"><span class="lab">Wand 1 · Lot ±</span><input class="v" type="text"><span class="unit">mm</span></div>
+      <div class="minirow"><span class="lab">Wand 2 · Lot ±</span><input class="v" type="text"><span class="unit">mm</span></div>
+      <div class="minirow" style="margin:1px 0"><span class="lab" style="min-width:auto;font-size:9.5px"><b>−</b> = Wand kippt oben zum Raum · <b>+</b> = kippt oben zur Wand · <b>0</b> = im Lot · auf Waagenlänge Y</span></div>
       <div class="colhead" style="margin-top:4px;border-top:1px dashed var(--line);padding-top:3px">Steht die Ecke im rechten Winkel?</div>
       <div class="minirow"><span class="lab">Probe 600 / 800</span><input class="v" type="text"><span class="unit">mm gemessen, soll 1000</span></div>
       <div class="minirow" style="margin:1px 0"><span class="lab" style="min-width:auto;font-size:9.5px">Von der Ecke 600 mm an der einen Wand, 800 mm an der anderen, Abstand der Punkte messen.</span></div>
@@ -258,10 +257,9 @@
         <span class="unit">Tiefe</span><input class="v" type="text" style="width:46px"><span class="unit">mm</span></div>
       <div class="minirow"><span class="lab">Randhöhe</span><input class="v" type="text" style="width:46px"><span class="unit">mm</span>
         <span class="lab" style="min-width:auto">· Radius</span><input class="v" type="text" style="width:46px"><span class="unit">mm bei Rundwanne</span></div>
-      <div class="minirow"><span class="lab">Rand waagerecht</span>
-        <span class="dirbox"><label><input type="radio" class="rc" name="grp_d7"> ja</label><label><input type="radio" class="rc" name="grp_d7"> nein</label></span></div>
-      <div class="minirow" style="margin:2px 0"><span class="lab" style="min-width:auto">wenn nein: Neigung X</span>
-        <input class="v" type="text" style="width:44px"><span class="unit">mm · tiefere Seite</span><input class="v" type="text" style="width:68px"></div>
+      <div class="minirow"><span class="lab">Rand Neigung ±</span>
+        <span class="unit">Seite 1</span><input class="v" type="text" style="width:44px"><span class="unit">Seite 2</span><input class="v" type="text" style="width:44px"><span class="unit">mm</span></div>
+      <div class="minirow" style="margin:1px 0"><span class="lab" style="min-width:auto;font-size:9.5px"><b>−</b> = fällt nach außen · <b>+</b> = fällt zur Wand · <b>0</b> = waagerecht</span></div>
     </div>
     <div class="card">
       <div class="ct"><span class="opt"><input type="radio" class="rc" name="grp_boden"> Bodengleich / gefliest</span></div>
@@ -272,8 +270,9 @@
       <div class="minirow"><span class="lab">Glasseite 2</span>
         <span class="dirbox"><label><input type="radio" class="rc" name="grp_d8b"> ja</label><label><input type="radio" class="rc" name="grp_d8b"> nein</label></span>
         <span class="lab" style="min-width:auto">· Breite</span><input class="v" type="text"><span class="unit">mm</span></div>
-      <div class="minirow" style="margin:2px 0"><span class="lab" style="min-width:auto">wenn ja: Neigung X je Seite</span>
+      <div class="minirow" style="margin:2px 0"><span class="lab" style="min-width:auto">Neigung ± je Seite</span>
         <input class="v" type="text" style="width:46px"><span class="unit">/</span><input class="v" type="text" style="width:46px"><span class="unit">mm</span></div>
+      <div class="minirow" style="margin:1px 0"><span class="lab" style="min-width:auto;font-size:9.5px"><b>−</b> = fällt nach außen · <b>+</b> = fällt zur Wand · <b>0</b> = waagerecht</span></div>
       <div class="minirow" style="margin-bottom:0"><span class="lab" style="min-width:auto">Glas-Außenkante steht auf:</span></div>
       <div class="minirow" style="margin-top:2px">
         <span class="dirbox">
