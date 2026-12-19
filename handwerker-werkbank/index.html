@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Handwerker-Werkbank (Entwurf) · Walk-In</title>
+<link rel="icon" type="image/png" href="/Kristhal_Logo_Symbol_trans.png">
+<style>
+:root{--p:#1a1a2e;--a:#c8956c;--as:#8f6238;--bg:#f8f6f3;--card:#fff;--t:#2d2d2d;--tl:#6b6b6b;--b:#e8e4df;--warn:#B5530A;--warnbg:#FBF0E4;--ok:#2D6A3E}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--t);font-size:15px;line-height:1.45}
+.draft{background:var(--warn);color:#fff;text-align:center;font-size:13px;padding:6px 10px}
+header{background:var(--p);color:#fff;padding:14px 18px}
+header h1{margin:0;font-size:19px}
+header p{margin:2px 0 0;font-size:13px;opacity:.8}
+.steps{display:flex;gap:4px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:5;overflow-x:auto}
+.steps button{flex:1;min-width:110px;border:1px solid var(--b);background:#fff;border-radius:8px;padding:8px 6px;font:600 13px "Segoe UI",sans-serif;color:var(--tl);cursor:pointer}
+.steps button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.steps button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:760px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--b);border-radius:12px;padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:600;color:var(--tl);margin-bottom:4px;text-transform:uppercase;letter-spacing:.3px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cfc8c0;border-radius:8px;font:15px "Segoe UI",sans-serif;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--a);border-color:var(--a)}
+.hint{font-size:13px;color:var(--tl);margin-top:4px}
+.note{background:var(--warnbg);border:1px solid #E7C9A6;border-radius:8px;padding:10px 12px;font-size:13.5px;margin:10px 0}
+.note b{color:var(--warn)}
+.ok{background:#e9f3ec;border-color:#b9d6c1}
+.ok b{color:var(--ok)}
+.btn{display:inline-block;background:var(--as);color:#fff;border:0;border-radius:8px;padding:12px 18px;font:600 15px "Segoe UI",sans-serif;cursor:pointer}
+.btn:hover{background:#7d5528}
+.btn.sec{background:#fff;color:var(--p);border:1px solid var(--p)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--b);vertical-align:top}
+th{font-size:12px;color:var(--tl);text-transform:uppercase}
+td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700;border-bottom:0}
+.sketch{display:flex;justify-content:center;margin:8px 0}
+.small{font-size:12px;color:var(--tl)}
+.hidden{display:none}
+/* Angebot: Druckansicht = PDF */
+#angebotDoc{background:#fff;border:1px solid var(--b);padding:28px;font-size:13.5px}
+#angebotDoc .kopf{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #333;padding-bottom:10px;margin-bottom:16px}
+#angebotDoc .firma{font-size:18px;font-weight:700}
+#angebotDoc h3{margin:18px 0 6px}
+@media print{
+  body{background:#fff}
+  .draft,header,.steps,.noprint,#s1,#s2,#s4{display:none!important}
+  main{max-width:none;padding:0}
+  .card{border:0;padding:0}
+  #angebotDoc{border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<div class="draft noprint">ENTWURF · lokal · Der Warenkorb-Knopf legt echte Artikel in den Warenkorb von duschop.de, bestellt wird erst in der Kasse</div>
+<header class="noprint">
+  <h1>Handwerker-Werkbank · Walk-In</h1>
+  <p>Aufmaß → Stückliste → Angebot für Ihren Kunden → Bestellung mit Kommission</p>
+</header>
+<nav class="steps noprint">
+  <button data-s="1" class="on">1 Aufmaß</button>
+  <button data-s="2" disabled>2 Stückliste</button>
+  <button data-s="3" disabled>3 Angebot</button>
+  <button data-s="4" disabled>4 Bestellung</button>
+</nav>
+<main>
+
+<!-- SCHRITT 1 -->
+<section id="s1">
+  <div class="card">
+    <h2>Aufmaß Walk-In (eine feste Scheibe an einer Wand)</h2>
+    <div class="sketch"><svg id="skizze" width="260" height="170" viewBox="0 0 260 170"></svg></div>
+    <div class="grid">
+      <div><label>Glasbreite (mm)</label><input id="breite" type="number" inputmode="numeric" value="1200" min="300" max="1400"><div class="hint">Fertigmaß der Scheibe, 300 bis 1400 mm</div></div>
+      <div><label>Glashöhe (mm)</label><input id="hoehe" type="number" inputmode="numeric" value="2000" min="1800" max="2400"></div>
+      <div><label>Wand auf welcher Seite</label><select id="seite"><option value="links">links</option><option value="rechts">rechts</option></select></div>
+      <div><label>Glas</label><select id="glas">
+        <option value="eigen">Stelle ich selbst (eigener Glaser)</option>
+        <option value="klar">Von Duschop: ESG Klarglas</option>
+        <option value="satinato">Von Duschop: ESG Satinato (Milchglas)</option>
+        <option value="anti">Von Duschop: Antikorrosionsglas (Nano)</option></select></div>
+      <div><label>Wandanschluss</label><select id="wand">
+        <option value="uprofil">Alu U-Profil, Silikonverklebung</option>
+        <option value="klemm">Klemmprofil-Set Typ CR</option></select></div>
+      <div><label>Boden</label><select id="boden">
+        <option value="uek220">Fliesen-U-Winkelprofil Slimline Edelstahl (vor dem Fliesen)</option>
+        <option value="tgu">Alu-U-Winkelprofil für Fliesen</option>
+        <option value="keins">Kein Bodenprofil (Boden schon gefliest)</option></select></div>
+      <div><label>Stabilisierung</label><select id="stabi">
+        <option value="wand90">Stange 90° zur Wand</option>
+        <option value="wand45">Stange 45° zur Wand</option>
+        <option value="decke">Stange senkrecht zur Decke</option></select></div>
+      <div><label id="abstandLbl">Abstand Glas bis Rückwand (mm)</label><input id="abstand" type="number" inputmode="numeric" value="900"><div class="hint">Für die Länge der Stange</div></div>
+      <div><label>Oberfläche Beschläge</label><select id="farbe">
+        <option value="poliert">Chrom / Edelstahl poliert glänzend</option>
+        <option value="gebuerstet">Edelstahl gebürstet matt</option>
+        <option value="schwarz">Schwarz matt</option></select></div>
+      <div id="fliesenBox"><label>Fliesenstärke Boden</label><select id="fliese">
+        <option value="8">8 mm</option><option value="10" selected>10 mm</option><option value="12.5">12,5 mm</option></select></div>
+    </div>
+    <div id="regeln"></div>
+    <div class="row"><button class="btn" id="zu2">Stückliste erzeugen</button></div>
+  </div>
+</section>
+
+<!-- SCHRITT 2 -->
+<section id="s2" class="hidden">
+  <div class="card">
+    <h2>Stückliste</h2>
+    <table><thead><tr><th>Pos.</th><th>Artikel</th><th class="n">Menge</th><th class="n">Einzel</th><th class="n">Summe</th></tr></thead>
+      <tbody id="slBody"></tbody><tfoot><tr><td></td><td>Ihr Einkauf bei Duschop (brutto)</td><td></td><td></td><td class="n" id="slSum"></td></tr></tfoot></table>
+    <div id="zuschnitt"></div>
+    <div class="note"><b>Entwurf:</b> Varianten und Preise aus dem Shop, Stand 19.12.2026. Glas von Duschop wird auf der Produktseite nach Maß bestellt, der Preis hier ist der ab-Preis. Keine Handwerker-Konditionen.</div>
+    <div class="row"><button class="btn sec" data-go="1">Zurück</button><button class="btn" id="zu3">Angebot für meinen Kunden</button></div>
+  </div>
+</section>
+
+<!-- SCHRITT 3 -->
+<section id="s3" class="hidden">
+  <div class="card noprint">
+    <h2>Angebot für Ihren Kunden</h2>
+    <div class="grid">
+      <div><label>Ihre Firma</label><input id="hwFirma" value="Mustermann Fliesen GmbH"></div>
+      <div><label>Ihre Anschrift</label><input id="hwAdr" value="Musterstr. 1, 12345 Musterstadt"></div>
+      <div><label>Kunde</label><input id="kunde" value="Familie Beispiel"></div>
+      <div><label>Bauvorhaben</label><input id="bv" value="Badsanierung EG"></div>
+      <div><label>Aufschlag auf Material (%)</label><input id="aufschlag" type="number" value="30" min="0" max="300"></div>
+      <div><label>Montage (€ netto, optional)</label><input id="montage" type="number" value="450" min="0"></div>
+      <div id="glasEkBox"><label>Glas: Ihr Einkauf beim Glaser (€ netto)</label><input id="glasEk" type="number" value="0" min="0"><div class="hint">Der Aufschlag wird auch darauf gerechnet</div></div>
+    </div>
+    <div class="hint">Auf dem Angebot steht nur Ihre Firma. Duschop und Einkaufspreise erscheinen nicht.</div>
+    <div class="row"><button class="btn sec" data-go="2">Zurück</button><button class="btn sec" onclick="window.print()">Als PDF speichern</button><button class="btn" id="zu4">Weiter zur Bestellung</button></div>
+  </div>
+  <div id="angebotDoc"></div>
+</section>
+
+<!-- SCHRITT 4 -->
+<section id="s4" class="hidden">
+  <div class="card">
+    <h2>Bestellung mit Kommission</h2>
+    <div class="grid">
+      <div><label>Kommission</label><input id="kom" maxlength="80" placeholder="z. B. Beispiel EG Bad"><div class="hint">Wird mit der Bestellung übergeben</div></div>
+      <div><label>Zahlung</label><select id="zahlung"><option value="">Normal in der Kasse</option><option value="rechnung">Rechnungskauf ist mit Duschop vereinbart</option></select><div class="hint">Bei Rechnungskauf in der Kasse Vorkasse wählen</div></div>
+    </div>
+    <div class="hint">Lieferadresse, Firma und Zahlart geben Sie wie gewohnt in der Kasse von duschop.de an.</div>
+    <div class="row"><button class="btn sec" data-go="3">Zurück</button><button class="btn" id="bestellen">Warenkorb auf duschop.de öffnen</button></div>
+    <div id="bestellOut"></div>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+'use strict';
+// Glas von Duschop: ab-Preise aus duschglas-konfigurator/data.js, Bestellung nach Maß auf der Produktseite
+const ART = {
+  klar:     {t:'ESG Klarglas nach Maß', p:219.00},
+  satinato: {t:'ESG Satinato Milchglas nach Maß', p:259.00},
+  anti:     {t:'Antikorrosionsglas nach Maß (Nano)', p:279.00}
+};
+const $ = id => document.getElementById(id);
+const eur = v => v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+let liste = [], erreicht = 1;
+
+function werte(){
+  return {b:+$('breite').value||0,h:+$('hoehe').value||0,seite:$('seite').value,glas:$('glas').value,
+    wand:$('wand').value,boden:$('boden').value,stabi:$('stabi').value,abst:+$('abstand').value||0,
+    farbe:$('farbe').value,fliese:$('fliese').value};
+}
+
+// Shop-Varianten duschop.de (Admin API, 19.12.2026): [Varianten-ID, SKU, Preis brutto]
+const V = {
+  // SDCD3812: Öffnung 10 mm (SDCD38) nur 8 mm Glas, 13 mm (SDCD12) für 8 und 10 mm (Wiki b2b-warenkorb-angebot)
+  sdcd: { 8:{2000:{poliert:['52830709809475','SDCD38BA.200',39.50],gebuerstet:['52830709875011','SDCD38BN.200',49.50],schwarz:['52830709940547','SDCD38MBL.200',59.50]},
+             2400:{poliert:['52830710333763','SDCD38BA.240',59.50],gebuerstet:['52830710399299','SDCD38BN.240',59.50],schwarz:['52830710464835','SDCD38MBL.240',79.90]}},
+         10:{2000:{poliert:['52830709842243','SDCD12BA.200',39.50],gebuerstet:['52830709907779','SDCD12BN.200',49.50],schwarz:['52830709973315','SDCD12MBL.200',59.50]},
+             2400:{poliert:['52830710366531','SDCD12BA.240',59.50],gebuerstet:['52830710432067','SDCD12BN.240',59.50],schwarz:['52830710497603','SDCD12MBL.240',79.90]}}},
+  // Klemmprofil CR nur 2000 mm lang (Wiki festverglasung-innenfenster-dusche)
+  eumb: { 8:{poliert:['52830701519171','EUMB82BA',125.90],gebuerstet:['54377015181635','EUMB82BN.200',165.90],schwarz:['52830701551939','EUMB82MBL',159.50]},
+         10:{poliert:['54987632443715','EUMB82BA + EUMB10SET',163.30],gebuerstet:['54987632476483','EUMB82BN.200 + EUMB10SET',203.30],schwarz:['55136650133827','EUMB82MBL + EUMB10SET',196.90]}},
+  // UEK220: Länge cm -> Fliesenhöhe -> Glasdicke
+  uek: { 116:{8:{8:'52830702240067',10:'52830702272835'},10:{8:'52830702305603',10:'52830702338371'},12.5:{8:'52830702371139',10:'52830702403907'},p:59.90},
+         166:{8:{8:'52830702436675',10:'52830702469443'},10:{8:'52830702502211',10:'52830702534979'},12.5:{8:'52830702567747',10:'52830702600515'},p:79.90},
+         200:{8:{8:'52830702633283',10:'52830702666051'},10:{8:'52830702698819',10:'52830702731587'},12.5:{8:'52830702764355',10:'52830702797123'},p:99.90},
+         250:{8:{8:'52830702829891',10:'52830702862659'},10:{8:'52830702895427',10:'52830702928195'},12.5:{8:'52830702960963',10:'52830702993731'},p:119.90}},
+  tgu: { 130:{8:['52830706237763','67760.130'],10:['52830706270531','67762.130'],p:13.60}, 200:{8:['52830706303299','67760.200'],10:['52830706336067','67762.200'],p:23.90},
+         210:{8:['52830706368835','67760.210'],10:['52830706401603','67762.210'],p:34.90}, 250:{8:['52830706434371','67760.250'],10:['52830706467139','67762.250'],p:39.90}},
+  s1212: {poliert:['54493961355587','S1212SETCH',60.20],gebuerstet:['54493961421123','S1212SETBN',79.90],schwarz:['54493961388355','S1212SETMBL',69.90]},
+  se19: {1000:{poliert:['54490958856515','SE1910SETPS',55.90],gebuerstet:['54490958889283','SE1910SETBS',55.90],schwarz:['54490958922051','SE1910SETMBL',55.90]},
+         1200:{poliert:['54050394931523','SE1912SETPS',59.90],gebuerstet:['54050394964291','SE1912SETBS',59.90],schwarz:['54050419376451','SE1912SETMBL',59.90]}},
+  st45: {poliert:['52830697259331','6019.10',59.90],gebuerstet:['52830697292099','6019.12',59.90]},
+  s19v: {500:['53300138639683','S1905SETVCH',49.90],1000:['53300138672451','S1910SETVCH',62.90]},
+  v6015:{250:{poliert:['54481927176515','6015.10',40.60],gebuerstet:['54481927143747','6015.12',40.60],schwarz:['54481927209283','6015.26',52.90]},
+         1000:{poliert:['54829597753667','6015.10.1000',66.90],gebuerstet:['54829597720899','6015.12.1000',66.90],schwarz:['54830876623171','6015.26.1000',79.90]}},
+  silikon:['52830727864643','Otto S100 transparent',10.90],
+  duebel:['54003093143875','TOX 6 x 38 mm',0.79]
+};
+const FARBE_TXT={poliert:'poliert glänzend',gebuerstet:'gebürstet matt',schwarz:'Schwarz matt'};
+const GLAS_URL={klar:'sicherheitsglas-esg-fur-duschtrennwande',satinato:'kristhal-satinato-einscheiben-sicherheitsglas-esg-fur-duschtrennwande',anti:'anti-korrosionsglas-mit-nano-veredelung'};
+const minLen=(liste,mass)=>liste.find(l=>l>=mass);
+
+// Regeln laut Thomas (Memory walkin-glasdicke-stabilisierung, stabistange-22-5-grad)
+function pruefe(w){
+  const m=[], stop=[];
+  const dicke = w.h>=2200 ? 10 : 8;
+  m.push(`Glasdicke <b>${dicke} mm ESG</b>${dicke===10?' (ab 2200 mm Höhe)':''}.`);
+  let stange=null;
+  if(w.b<800) m.push('Unter 800 mm Breite: Stabilisierung im Einzelfall entbehrlich, im Entwurf trotzdem eingeplant.');
+  if(w.stabi==='decke'){
+    if(w.b>900) stop.push('Senkrecht zur Decke trägt nur bis ca. 900 mm Breite. Bitte 90° oder 45° zur Wand wählen.');
+    // S1905V/S1910V nur 6–8 mm Glas (Produkttext), für 10 mm Set 6015 (6–10 mm)
+    stange = dicke===10 ? 'decke10' : 'decke';
+    if(dicke===10) m.push('Deckenset für 10 mm Glas: <b>6015</b> statt S1905V/S1910V (nur 6–8 mm).');
+  } else if(w.stabi==='wand45'){ stange='st45'; }
+  else { stange = (w.b>1400||w.h>2000) ? 'st19' : 'st12';
+    m.push(`Stange <b>Ø ${stange==='st19'?19:12} mm</b> (Ø 12 bis 1400 mm Breite und 2000 mm Höhe).`); }
+  if(w.stabi!=='decke' && w.abst>1200) m.push('Abstand über 1200 mm: Stange im Winkel 22,5° zur Seitenwand führen oder Rohr 2 m nachfragen.');
+  if(w.h>2100) m.push('Höhe über 2100 mm gibt es im Shop nicht als Variante: Sondermaß, Preis auf Anfrage.');
+  if(w.boden==='keins') m.push('Ohne Bodenprofil: Glas muss anders gehalten werden. Bitte kurz Foto der Situation an uns.');
+  if(w.b<300||w.b>1400) stop.push('Glasbreite muss zwischen 300 und 1400 mm liegen.');
+  else if(w.glas==='klar' && w.b>1200) stop.push('ESG Klarglas gibt es laut Shop bis 1200 mm Breite. Bitte Satinato oder Antikorrosionsglas wählen.');
+  if(w.h<1800||w.h>2400) stop.push('Glashöhe muss zwischen 1800 und 2400 mm liegen.');
+  return {m,stop,dicke,stange};
+}
+
+function skizze(w){
+  const s=$('skizze'), sc=Math.min(150/Math.max(w.b,1),130/Math.max(w.h,1))*1, gw=w.b*sc, gh=w.h*sc;
+  const x0 = w.seite==='links'?40:220-gw, wx = w.seite==='links'?30:220;
+  s.innerHTML = `<rect x="${wx}" y="10" width="10" height="150" fill="#d7d4d0"/>
+   <rect x="${x0}" y="${160-gh}" width="${gw}" height="${gh}" fill="#cfe4ea" stroke="#0F4C5C" stroke-width="1.5" opacity=".85"/>
+   <line x1="${x0}" y1="${160-gh+6}" x2="${w.seite==='links'?x0+gw-10:x0+10}" y2="${160-gh+6}" stroke="#333" stroke-width="2"/>
+   <text x="${x0+gw/2}" y="${165-gh/2}" text-anchor="middle" font-size="11" fill="#111">${w.b} × ${w.h}</text>`;
+}
+
+function render1(){
+  const w=werte(), r=pruefe(w); skizze(w);
+  $('fliesenBox').classList.toggle('hidden', w.boden!=='uek220');
+  $('abstandLbl').textContent = w.stabi==='decke' ? 'Abstand Glasoberkante bis Decke (mm)' : 'Abstand Glas bis Rückwand (mm)';
+  $('regeln').innerHTML = (r.stop.length?`<div class="note"><b>Bitte korrigieren:</b> ${r.stop.join(' ')}</div>`:'')+
+    `<div class="note ok"><b>Geprüft:</b> ${r.m.join(' ')}</div>`;
+  $('zu2').disabled = r.stop.length>0;
+}
+
+function baueListe(){
+  const w=werte(), r=pruefe(w);
+  liste=[];
+  const pos=(k,menge,zusatz)=>liste.push({t:ART[k].t+(zusatz?', '+zusatz:''),m:menge,p:ART[k].p});
+  if(w.glas!=='eigen') pos(w.glas,1,`${w.b} × ${w.h} mm, ${r.dicke} mm ESG (ab-Preis, Bestellung auf der Produktseite)`);
+  // Zuschnittmaß für den eigenen Glaser
+  // Alle Sets klemmen am Glas, keine Bohrung: S1212SET (Wiki beschlag-bearbeitungsmasse),
+  // SE1912SET, 6017/6019, S1905V/S1910V, 6015 (Produkttexte duschop.de, gelesen 19.12.2026)
+  const st = r.stange, klemmt = true;
+  const halterLage = w.stabi!=='wand90' ? 'Glashalter oben, Lage nach Beipackzettel' :
+    `Glashalter oben, ca. 100 mm vom freien Ende (Wandseite ${w.seite}, freies Ende ${w.seite==='links'?'rechts':'links'})`;
+  $('zuschnitt').innerHTML = w.glas!=='eigen' ? '' : `
+   <div class="note ok"><b>Zuschnittmaß für Ihren Glaser</b><br>
+   1 Scheibe ESG ${r.dicke} mm, <b>${w.b} × ${w.h} mm</b> (Breite × Höhe, Fertigmaß), Kanten gefast und poliert.<br>
+   Stabilisierung: ${halterLage}.<br>
+   ${klemmt ? 'Bohrung: <b>keine</b>, der Glashalter klemmt an der Glaskante.'
+            : 'Bohrung: <b>Bohrbild für dieses Set noch nicht hinterlegt</b>, vor der Glasbestellung bei uns erfragen.'}</div>`;
+  // Shop-Varianten: v = [ID, SKU, Preis]
+  const hin=[], add=(t,v,m)=>liste.push({t:t+', '+v[1],id:v[0],m:m||1,p:v[2]});
+  const d=r.dicke, f=w.farbe;
+  if(w.wand==='uprofil'){
+    const L = w.h<=2000 ? 2000 : 2400;
+    add(`Alu U-Profil SDCD3812, ${L} mm, ${FARBE_TXT[f]}, Wand ${w.seite}`, V.sdcd[d][L][f]);
+  } else {
+    add(`Klemmprofil-Set Typ CR, 2000 mm, ${FARBE_TXT[f]}, für ${d} mm Glas, Wand ${w.seite}`, V.eumb[d][f]);
+    if(w.h>2000) hin.push('Klemmprofil gibt es nur 2000 mm lang, Ihr Glas ist höher.');
+  }
+  if(w.boden==='uek220'){
+    const L=minLen([116,166,200,250],w.b/10), g=V.uek[L];
+    add(`Fliesen-U-Winkelprofil Slimline UEK220, ${L} cm, Fliese ${String(w.fliese).replace('.',',')} mm, Edelstahl matt`, [g[w.fliese][d],'UEK220',g.p]);
+  } else if(w.boden==='tgu'){
+    const L=minLen([130,200,210,250],w.b/10), g=V.tgu[L];
+    add(`Alu-U-Winkelprofil PP-TGU1214, ${L} cm, Silber matt`, [g[d][0],g[d][1],g.p]);
+  }
+  if(w.stabi==='wand90'){
+    if(r.stange==='st12') add(`Stabistangen-Set rund Ø 12 mm, 1200 mm, ${FARBE_TXT[f]}`, V.s1212[f]);
+    else { const L=w.abst<=1000?1000:1200; add(`Edelstahl Stabistangen-Set Ø 19 mm Glas-Wand 90°, ${L} mm, ${FARBE_TXT[f]}`, V.se19[L][f]); }
+  } else if(w.stabi==='wand45'){
+    const ff = f==='schwarz' ? 'gebuerstet' : f;
+    if(f==='schwarz') hin.push('45°-Set gibt es nicht in Schwarz, Edelstahl gebürstet gewählt.');
+    add(`Stabistangen-Set Ø 19 mm Glas-Wand 45°, 1000 mm, ${FARBE_TXT[ff]}`, V.st45[ff]);
+  } else if(r.stange==='decke'){
+    const L=w.abst<=500?500:1000;
+    if(f!=='poliert') hin.push('Deckenset S1905V/S1910V gibt es nur in Chrom.');
+    add(`Stabistangen-Set Ø 19 mm Glas-Decke vertikal, ${L} mm, Chrom`, V.s19v[L]);
+  } else {
+    const L=w.abst<=250?250:1000;
+    add(`Edelstahl Stabistangen-Set Ø 19 mm Glas-Decke vertikal, ${L} mm, ${FARBE_TXT[f]}`, V.v6015[L][f]);
+  }
+  add('OTTO S100 Sanitär-Silikon 300 ml transparent', V.silikon);
+  add('TOX Aqua Stop Pro Dübel', V.duebel, w.wand==='klemm'?8:4);
+  if(hin.length) $('zuschnitt').innerHTML += `<div class="note"><b>Hinweis:</b> ${hin.join(' ')}</div>`;
+  const sum=liste.reduce((a,x)=>a+x.m*x.p,0);
+  $('slBody').innerHTML = liste.map((x,i)=>`<tr><td>${i+1}</td><td>${x.t}</td><td class="n">${x.m}</td><td class="n">${eur(x.p)}</td><td class="n">${eur(x.m*x.p)}</td></tr>`).join('');
+  $('slSum').textContent=eur(sum);
+  return sum;
+}
+
+function renderAngebot(){
+  const auf=(+$('aufschlag').value||0)/100, mont=+$('montage').value||0;
+  // Material: Duschop-Preise sind brutto, für das Handwerker-Angebot netto rechnen
+  const w=werte(), eigen = w.glas==='eigen', glasEk = eigen ? (+$('glasEk').value||0) : 0;
+  $('glasEkBox').classList.toggle('hidden',!eigen);
+  const zeilen = [];
+  if(eigen) zeilen.push({t:`ESG-Glas nach Maß, ${w.b} × ${w.h} mm, ${pruefe(w).dicke} mm`,m:1,p:glasEk*(1+auf)});
+  liste.forEach(x=>zeilen.push({t:x.t,m:x.m,p:x.p/1.19*(1+auf)}));
+  if(mont>0) zeilen.push({t:'Montage Walk-In inkl. Abdichten und Silikonfuge',m:1,p:mont});
+  const netto=zeilen.reduce((a,x)=>a+x.m*x.p,0), mwst=netto*0.19;
+  const heute=new Date().toLocaleDateString('de-DE');
+  $('angebotDoc').innerHTML = `
+   <div class="kopf"><div><div class="firma">${esc($('hwFirma').value)}</div><div class="small">${esc($('hwAdr').value)}</div></div>
+   <div style="text-align:right"><b>Angebot</b><br><span class="small">Datum ${heute}</span></div></div>
+   <div>${esc($('kunde').value)}<br><span class="small">Bauvorhaben: ${esc($('bv').value)}</span></div>
+   <h3>Walk-In-Duschwand nach Maß</h3>
+   <table><thead><tr><th>Pos.</th><th>Leistung</th><th class="n">Menge</th><th class="n">Einzel netto</th><th class="n">Gesamt netto</th></tr></thead><tbody>
+   ${zeilen.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.t)}</td><td class="n">${x.m}</td><td class="n">${eur(x.p)}</td><td class="n">${eur(x.m*x.p)}</td></tr>`).join('')}
+   </tbody><tfoot>
+   <tr><td></td><td>Summe netto</td><td></td><td></td><td class="n">${eur(netto)}</td></tr>
+   <tr><td></td><td>zzgl. 19 % MwSt.</td><td></td><td></td><td class="n">${eur(mwst)}</td></tr>
+   <tr><td></td><td>Gesamt brutto</td><td></td><td></td><td class="n">${eur(netto+mwst)}</td></tr></tfoot></table>
+   <p class="small">Glas wird nach Aufmaß gefertigt. Lieferzeit nach Auftragsbestätigung.</p>
+   <p class="small noprint" style="color:#B5530A">Nur im Entwurf sichtbar: Ihr Einkauf ${eur(liste.reduce((a,x)=>a+x.m*x.p,0)/1.19+glasEk)} netto${eigen?' (davon Glas '+eur(glasEk)+')':''}, Ihr Materialaufschlag ${eur(netto-mont-glasEk-liste.reduce((a,x)=>a+x.m*x.p,0)/1.19)} netto.</p>`;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function zeige(n){
+  erreicht=Math.max(erreicht,n);
+  [1,2,3,4].forEach(i=>$('s'+i).classList.toggle('hidden',i!==n));
+  document.querySelectorAll('.steps button').forEach(b=>{const s=+b.dataset.s;b.classList.toggle('on',s===n);b.disabled=s>erreicht;});
+  if(n===3) renderAngebot();
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll('#s1 input,#s1 select').forEach(e=>e.addEventListener('input',()=>{render1(); erreicht=1; zeige(1);}));
+document.querySelectorAll('#s3 input').forEach(e=>e.addEventListener('input',renderAngebot));
+document.querySelectorAll('.steps button').forEach(b=>b.addEventListener('click',()=>zeige(+b.dataset.s)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>zeige(+b.dataset.go)));
+$('zu2').onclick=()=>{baueListe();zeige(2);};
+$('zu3').onclick=()=>zeige(3);
+$('zu4').onclick=()=>{ if(!$('kom').value) $('kom').value=$('kunde').value+' '+$('bv').value; zeige(4); };
+// Warenkorb-Link: /cart/add legt Artikel, Kommission (Warenkorb-Attribut) und Notiz in den
+// Warenkorb von duschop.de und öffnet ihn. Geprüft 19.12.2026 per /cart.js, ohne Bestellung.
+function warenkorbUrl(){
+  const p=new URLSearchParams();
+  liste.filter(x=>x.id).forEach(x=>{p.append('items[][id]',x.id);p.append('items[][quantity]',x.m);});
+  const kom=$('kom').value.trim();
+  if(kom) p.append('attributes[Kommission]',kom);
+  p.append('attributes[Quelle]','Handwerker-Werkbank');
+  if($('zahlung').value==='rechnung') p.append('note','wie vereinbart auf Rechnung');
+  p.append('return_to','/cart');
+  return 'https://duschop.de/cart/add?'+p.toString();
+}
+$('bestellen').onclick=()=>{
+  const w=werte(), teile=liste.filter(x=>x.id), sum=teile.reduce((a,x)=>a+x.m*x.p,0);
+  const url=warenkorbUrl();
+  window.open(url,'_blank','noopener');
+  $('bestellOut').innerHTML=`<div class="note ok"><b>Warenkorb geöffnet</b> (neuer Tab): ${teile.length} Positionen, ${eur(sum)} brutto,
+   Kommission <b>${esc($('kom').value)||'ohne'}</b>${w.glas!=='eigen'?`<br>Das Glas bestellen Sie auf der <a href="https://duschop.de/products/${GLAS_URL[w.glas]}" target="_blank" rel="noopener">Produktseite</a> nach Maß dazu.`:''}
+   <br><span class="small">Bestellt ist erst, wenn Sie die Kasse abschließen.</span></div>`;
+  $('bestellOut').dataset.url=url;
+};
+render1();
+})();
+</script>
+</body>
+</html>
