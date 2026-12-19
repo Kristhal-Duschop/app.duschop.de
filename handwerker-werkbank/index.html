@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Handwerker-Werkbank (Entwurf) · Walk-In</title>
+<title>Handwerker-Werkbank · Walk-In</title>
 <link rel="icon" type="image/png" href="/Kristhal_Logo_Symbol_trans.png">
 <style>
 :root{--p:#1a1a2e;--a:#c8956c;--as:#8f6238;--bg:#f8f6f3;--card:#fff;--t:#2d2d2d;--tl:#6b6b6b;--b:#e8e4df;--warn:#B5530A;--warnbg:#FBF0E4;--ok:#2D6A3E}
@@ -58,10 +58,9 @@ tfoot td{font-weight:700;border-bottom:0}
 </style>
 </head>
 <body>
-<div class="draft noprint">ENTWURF · lokal · Der Warenkorb-Knopf legt echte Artikel in den Warenkorb von duschop.de, bestellt wird erst in der Kasse</div>
 <header class="noprint">
   <h1>Handwerker-Werkbank · Walk-In</h1>
-  <p>Aufmaß → Stückliste → Angebot für Ihren Kunden → Bestellung mit Kommission</p>
+  <p>Für Handwerker: Walk-In aufmessen und in wenigen Minuten Stückliste, Zuschnittmaß für Ihren Glaser und ein Angebot mit Ihrem Aufschlag für Ihren Kunden erhalten. Die Teile bestellen Sie mit Kommission bei Duschop.</p>
 </header>
 <nav class="steps noprint">
   <button data-s="1" class="on">1 Aufmaß</button>
@@ -116,7 +115,7 @@ tfoot td{font-weight:700;border-bottom:0}
     <table><thead><tr><th>Pos.</th><th>Artikel</th><th class="n">Menge</th><th class="n">Einzel</th><th class="n">Summe</th></tr></thead>
       <tbody id="slBody"></tbody><tfoot><tr><td></td><td>Ihr Einkauf bei Duschop (brutto)</td><td></td><td></td><td class="n" id="slSum"></td></tr></tfoot></table>
     <div id="zuschnitt"></div>
-    <div class="note"><b>Entwurf:</b> Varianten und Preise aus dem Shop, Stand 19.12.2026. Glas von Duschop wird auf der Produktseite nach Maß bestellt, der Preis hier ist der ab-Preis. Keine Handwerker-Konditionen.</div>
+    <div class="note"><b>Preise:</b> Shop-Preise von duschop.de inkl. MwSt., Stand 19.12.2026. Glas von Duschop bestellen Sie auf der Produktseite nach Maß, hier steht der ab-Preis.</div>
     <div class="row"><button class="btn sec" data-go="1">Zurück</button><button class="btn" id="zu3">Angebot für meinen Kunden</button></div>
   </div>
 </section>
@@ -126,12 +125,12 @@ tfoot td{font-weight:700;border-bottom:0}
   <div class="card noprint">
     <h2>Angebot für Ihren Kunden</h2>
     <div class="grid">
-      <div><label>Ihre Firma</label><input id="hwFirma" value="Mustermann Fliesen GmbH"></div>
-      <div><label>Ihre Anschrift</label><input id="hwAdr" value="Musterstr. 1, 12345 Musterstadt"></div>
-      <div><label>Kunde</label><input id="kunde" value="Familie Beispiel"></div>
-      <div><label>Bauvorhaben</label><input id="bv" value="Badsanierung EG"></div>
+      <div><label>Ihre Firma</label><input id="hwFirma" placeholder="z. B. Muster Fliesen GmbH"></div>
+      <div><label>Ihre Anschrift</label><input id="hwAdr" placeholder="Straße, PLZ Ort"></div>
+      <div><label>Kunde</label><input id="kunde" placeholder="Name Ihres Kunden"></div>
+      <div><label>Bauvorhaben</label><input id="bv" placeholder="z. B. Badsanierung EG"></div>
       <div><label>Aufschlag auf Material (%)</label><input id="aufschlag" type="number" value="30" min="0" max="300"></div>
-      <div><label>Montage (€ netto, optional)</label><input id="montage" type="number" value="450" min="0"></div>
+      <div><label>Montage (€ netto, optional)</label><input id="montage" type="number" value="0" min="0"></div>
       <div id="glasEkBox"><label>Glas: Ihr Einkauf beim Glaser (€ netto)</label><input id="glasEk" type="number" value="0" min="0"><div class="hint">Der Aufschlag wird auch darauf gerechnet</div></div>
     </div>
     <div class="hint">Auf dem Angebot steht nur Ihre Firma. Duschop und Einkaufspreise erscheinen nicht.</div>
@@ -311,7 +310,7 @@ function renderAngebot(){
   const w=werte(), eigen = w.glas==='eigen', glasEk = eigen ? (+$('glasEk').value||0) : 0;
   $('glasEkBox').classList.toggle('hidden',!eigen);
   const zeilen = [];
-  if(eigen) zeilen.push({t:`ESG-Glas nach Maß, ${w.b} × ${w.h} mm, ${pruefe(w).dicke} mm`,m:1,p:glasEk*(1+auf)});
+  if(eigen && glasEk>0) zeilen.push({t:`ESG-Glas nach Maß, ${w.b} × ${w.h} mm, ${pruefe(w).dicke} mm`,m:1,p:glasEk*(1+auf)});
   liste.forEach(x=>zeilen.push({t:x.t,m:x.m,p:x.p/1.19*(1+auf)}));
   if(mont>0) zeilen.push({t:'Montage Walk-In inkl. Abdichten und Silikonfuge',m:1,p:mont});
   const netto=zeilen.reduce((a,x)=>a+x.m*x.p,0), mwst=netto*0.19;
@@ -328,7 +327,8 @@ function renderAngebot(){
    <tr><td></td><td>zzgl. 19 % MwSt.</td><td></td><td></td><td class="n">${eur(mwst)}</td></tr>
    <tr><td></td><td>Gesamt brutto</td><td></td><td></td><td class="n">${eur(netto+mwst)}</td></tr></tfoot></table>
    <p class="small">Glas wird nach Aufmaß gefertigt. Lieferzeit nach Auftragsbestätigung.</p>
-   <p class="small noprint" style="color:#B5530A">Nur im Entwurf sichtbar: Ihr Einkauf ${eur(liste.reduce((a,x)=>a+x.m*x.p,0)/1.19+glasEk)} netto${eigen?' (davon Glas '+eur(glasEk)+')':''}, Ihr Materialaufschlag ${eur(netto-mont-glasEk-liste.reduce((a,x)=>a+x.m*x.p,0)/1.19)} netto.</p>`;
+   ${eigen && !glasEk ? '<p class="small noprint" style="color:#B5530A"><b>Glas fehlt noch im Angebot:</b> tragen Sie oben Ihren Einkauf beim Glaser ein.</p>' : ''}
+   <p class="small noprint" style="color:#B5530A">Nur für Sie, nicht im PDF: Ihr Einkauf ${eur(liste.reduce((a,x)=>a+x.m*x.p,0)/1.19+glasEk)} netto${eigen?' (davon Glas '+eur(glasEk)+')':''}, Ihr Materialaufschlag ${eur(netto-mont-glasEk-liste.reduce((a,x)=>a+x.m*x.p,0)/1.19)} netto.</p>`;
 }
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
@@ -346,7 +346,7 @@ document.querySelectorAll('.steps button').forEach(b=>b.addEventListener('click'
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>zeige(+b.dataset.go)));
 $('zu2').onclick=()=>{baueListe();zeige(2);};
 $('zu3').onclick=()=>zeige(3);
-$('zu4').onclick=()=>{ if(!$('kom').value) $('kom').value=$('kunde').value+' '+$('bv').value; zeige(4); };
+$('zu4').onclick=()=>{ if(!$('kom').value) $('kom').value=($('kunde').value+' '+$('bv').value).trim(); zeige(4); };
 // Warenkorb-Link: /cart/add legt Artikel, Kommission (Warenkorb-Attribut) und Notiz in den
 // Warenkorb von duschop.de und öffnet ihn. Geprüft 19.12.2026 per /cart.js, ohne Bestellung.
 function warenkorbUrl(){
