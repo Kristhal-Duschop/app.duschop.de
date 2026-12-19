@@ -60,6 +60,18 @@
         desc: 'Trenneinlagen verhindern direkten Kontakt zwischen Glas und Metall. Wichtig f\u00fcr spannungsfreie Montage und Glasschutz.',
         isMain: false
     },
+    {
+        id: 'afm34-zwischenlage',
+        title: 'AFM 34 Zwischenlage Glas/Metall, Platte 140 x 195 mm',
+        handle: 'afm34-dichtung-als-distanz-und-druckausgleich-zwischen-glas-und-metall',
+        type: 'zubehoer-montage',
+        vorhaben: ['glasdusche'],
+        befestigung: ['bohren', 'kleben', 'beides'],
+        price: '25,90',
+        priceMax: '42,90',
+        desc: 'Platte zum Zuschneiden: trennt Glas und Metall an Scharnier oder Winkel und gleicht die Glasdicke aus.',
+        isMain: false
+    },
 
     // === KLEBER & KLEBEBAND ===
     {
