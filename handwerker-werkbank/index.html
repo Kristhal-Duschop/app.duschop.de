@@ -104,7 +104,7 @@ tfoot td{font-weight:700;border-bottom:0}
         <option value="8">8 mm</option><option value="10" selected>10 mm</option><option value="12.5">12,5 mm</option></select></div>
     </div>
     <div id="regeln"></div>
-    <div class="row"><button class="btn" id="zu2">Stückliste erzeugen</button></div>
+    <div class="row"><button class="btn" id="zu2" data-track="Werkbank: Stückliste erzeugen">Stückliste erzeugen</button></div>
   </div>
 </section>
 
@@ -116,7 +116,7 @@ tfoot td{font-weight:700;border-bottom:0}
       <tbody id="slBody"></tbody><tfoot><tr><td></td><td>Ihr Einkauf bei Duschop (brutto)</td><td></td><td></td><td class="n" id="slSum"></td></tr></tfoot></table>
     <div id="zuschnitt"></div>
     <div class="note"><b>Preise:</b> Shop-Preise von duschop.de inkl. MwSt., Stand 19.12.2026. Glas von Duschop bestellen Sie auf der Produktseite nach Maß, hier steht der ab-Preis.</div>
-    <div class="row"><button class="btn sec" data-go="1">Zurück</button><button class="btn" id="zu3">Angebot für meinen Kunden</button></div>
+    <div class="row"><button class="btn sec" data-go="1">Zurück</button><button class="btn" id="zu3" data-track="Werkbank: Angebot">Angebot für meinen Kunden</button></div>
   </div>
 </section>
 
@@ -134,7 +134,7 @@ tfoot td{font-weight:700;border-bottom:0}
       <div id="glasEkBox"><label>Glas: Ihr Einkauf beim Glaser (€ netto)</label><input id="glasEk" type="number" value="0" min="0"><div class="hint">Der Aufschlag wird auch darauf gerechnet</div></div>
     </div>
     <div class="hint">Auf dem Angebot steht nur Ihre Firma. Duschop und Einkaufspreise erscheinen nicht.</div>
-    <div class="row"><button class="btn sec" data-go="2">Zurück</button><button class="btn sec" onclick="window.print()">Als PDF speichern</button><button class="btn" id="zu4">Weiter zur Bestellung</button></div>
+    <div class="row"><button class="btn sec" data-go="2">Zurück</button><button class="btn sec" onclick="window.print()" data-track="Werkbank: PDF">Als PDF speichern</button><button class="btn" id="zu4">Weiter zur Bestellung</button></div>
   </div>
   <div id="angebotDoc"></div>
 </section>
@@ -148,7 +148,7 @@ tfoot td{font-weight:700;border-bottom:0}
       <div><label>Zahlung</label><select id="zahlung"><option value="">Normal in der Kasse</option><option value="rechnung">Rechnungskauf ist mit Duschop vereinbart</option></select><div class="hint">Bei Rechnungskauf in der Kasse Vorkasse wählen</div></div>
     </div>
     <div class="hint">Lieferadresse, Firma und Zahlart geben Sie wie gewohnt in der Kasse von duschop.de an.</div>
-    <div class="row"><button class="btn sec" data-go="3">Zurück</button><button class="btn" id="bestellen">Warenkorb auf duschop.de öffnen</button></div>
+    <div class="row"><button class="btn sec" data-go="3">Zurück</button><button class="btn" id="bestellen" data-track="Werkbank: Warenkorb öffnen">Warenkorb auf duschop.de öffnen</button></div>
     <div id="bestellOut"></div>
   </div>
 </section>
@@ -373,5 +373,6 @@ $('bestellen').onclick=()=>{
 render1();
 })();
 </script>
+<script src="../tracker.js" async></script>
 </body>
 </html>
