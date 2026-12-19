@@ -355,7 +355,9 @@ function warenkorbUrl(){
   const kom=$('kom').value.trim();
   if(kom) p.append('attributes[Kommission]',kom);
   p.append('attributes[Quelle]','Handwerker-Werkbank');
-  if($('zahlung').value==='rechnung') p.append('note','wie vereinbart auf Rechnung');
+  // Kommission auch in die Bestellnotiz: die Notiz kommt nachweislich in der Bestellung an (Wiki entscheidung-handwerker-werkbank)
+  const notiz=[kom?'Kommission: '+kom:'', $('zahlung').value==='rechnung'?'wie vereinbart auf Rechnung':''].filter(Boolean).join(' · ');
+  if(notiz) p.append('note',notiz);
   p.append('return_to','/cart');
   return 'https://duschop.de/cart/add?'+p.toString();
 }
