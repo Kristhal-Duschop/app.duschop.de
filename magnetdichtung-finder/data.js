@@ -326,26 +326,6 @@
     variants: {}
   },
   {
-    id: '6062-6072-112',
-    name: 'Magnetdichtung 112° Sonderwinkel (6062/6072)',
-    artNr: '6062/6072',
-    handle: 'magnetdichtungspaar_112grad_sonderwinkel',
-    image: '',
-    // Shop: 6 und 8 mm Glas, Spaltmass ca. 9 / 13 mm (vorher standen die Spalt-Tags als
-    // Glasdicken hier). 112 Grad ist im Wizard nicht waehlbar, der Eintrag bleibt, damit
-    // das Produkt nicht als unannotiert in jeder Trefferliste erscheint.
-    glass: [6, 8],
-    angle: [112],
-    gapByGlass: { '6': [9, 9], '8': [13, 13] },
-    gapMin: 9,
-    gapMax: 13,
-    priceFrom: 39.90,
-    bestseller: false,
-    desc: 'Sonderwinkel 112° asymmetrisch, für Fünfeckduschen mit nicht-Standard-Winkel. Für 6 und 8 mm Glas.',
-    lengths: ['200 cm'],
-    variants: {}
-  },
-  {
     id: '52091400',
     name: 'Magnetstreifendichtung selbstklebend 180°, Set aufschiebbar + anklebbar',
     artNr: '52091400',
