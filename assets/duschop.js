@@ -1014,7 +1014,7 @@
         }
         html += '<div class="duschop-product-footer">';
         if (price) {
-            html += '<div class="duschop-product-price">' + DuschopShopifyClient.formatPrice(price) + '<small>inkl. MwSt.</small></div>';
+            html += '<div class="duschop-product-price">' + (item.pricePrefix || '') + DuschopShopifyClient.formatPrice(price) + '<small>inkl. MwSt.</small></div>';
         } else {
             html += '<div></div>';
         }
