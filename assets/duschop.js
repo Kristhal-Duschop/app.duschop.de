@@ -343,7 +343,9 @@
 
         formatPrice: function (price) {
             if (price === null || price === undefined) return '';
-            var num = parseFloat(price);
+            // Finder liefern '39,90', Shopify '39.90': Komma vor parseFloat umsetzen, sonst fehlen die Cent
+            var txt = String(price);
+            var num = parseFloat(txt.indexOf(',') > -1 ? txt.replace(/\./g, '').replace(',', '.') : txt);
             if (isNaN(num)) return '';
             return num.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
         }
