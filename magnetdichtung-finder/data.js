@@ -201,7 +201,7 @@
     name: 'Magnetdichtung 135° für Fünfeckduschen (2x 67,5°)',
     artNr: '6052/6062',
     handle: 'magnetdichtung-135-2-er-set-fur-funfeckduschen-fur-6-und-8-mm-glasdicke-art-nr-6052-6062',
-    image: 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/IMG-8128.png',
+    image: 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/6052-6062_2.jpg',
     glass: [6, 8],
     angle: [135],
     // Glas zu Glas innen ca. 14 / 18 mm, aussen 19 / 24 mm (10 / 13 mm gelten je Scheibe, Thomas 23.12.2026)
