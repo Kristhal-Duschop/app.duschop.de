@@ -204,11 +204,11 @@
     image: 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/IMG-8128.png',
     glass: [6, 8],
     angle: [135],
-    // Shop: Luecke ca. 10 / 13 mm (19/24 ist das Aussenmass Glas-Glas)
-    gapByGlass: { '6': [10, 10], '8': [13, 13] },
+    // Glas zu Glas innen ca. 14 / 18 mm, aussen 19 / 24 mm (10 / 13 mm gelten je Scheibe, Thomas 23.12.2026)
+    gapByGlass: { '6': [14, 14], '8': [18, 18] },
     priceFrom: 39.90,
     bestseller: true,
-    desc: 'Speziell für Fünfeckduschen mit 135°-Winkel. Zwei 67,5°-Profile ergeben zusammen den passenden Winkel.',
+    desc: 'Speziell für Fünfeckduschen mit 135°-Winkel. Zwei 67,5°-Profile ergeben zusammen den passenden Winkel. Spalt innen gemessen, außen sind es ca. 19 mm (6 mm Glas) bzw. 24 mm (8 mm Glas).',
     lengths: ['200 cm', '250 cm'],
     variants: {
       '6': { '200 cm': 52830803427651, '250 cm': 52830803493187 },
@@ -243,11 +243,11 @@
     image: 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/D4500A32-B9E6-4464-B244-6D06F8E9392E.png?v=1742636552',
     glass: [6, 8],
     angle: [135],
-    // Shop: Luecke ca. 10 / 13 mm (19/24 ist das Aussenmass Glas-Glas)
-    gapByGlass: { '6': [10, 10], '8': [13, 13] },
+    // Glas zu Glas innen ca. 14 / 18 mm, aussen 19 / 24 mm (10 / 13 mm gelten je Scheibe, Thomas 23.12.2026)
+    gapByGlass: { '6': [14, 14], '8': [18, 18] },
     priceFrom: 39.90,
     bestseller: false,
-    desc: 'Das 135°-Magnetpaar für Fünfeckduschen in Schwarz, passend zu schwarzen Beschlägen und Profilen.',
+    desc: 'Das 135°-Magnetpaar für Fünfeckduschen in Schwarz, passend zu schwarzen Beschlägen und Profilen. Spalt innen gemessen, außen sind es ca. 19 mm (6 mm Glas) bzw. 24 mm (8 mm Glas).',
     lengths: ['200 cm', '250 cm'],
     variants: {
       '6': { '200 cm': 52830765220163, '250 cm': 52830765285699 },
@@ -262,10 +262,10 @@
     image: 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/6092-6082_3.png',
     glass: [6, 8],
     angle: [135],
-    gapByGlass: { '6': [10, 10], '8': [13, 13] },
+    gapByGlass: { '6': [14, 14], '8': [18, 18] },
     priceFrom: 39.90,
     bestseller: false,
-    desc: 'Asymmetrische Kombination (45° + 90°) für Fünfeckduschen. Alternative zum symmetrischen 2x 67,5°-Paar.',
+    desc: 'Asymmetrische Kombination (45° + 90°) für Fünfeckduschen. Alternative zum symmetrischen 2x 67,5°-Paar. Spalt innen gemessen, außen sind es ca. 19 mm (6 mm Glas) bzw. 24 mm (8 mm Glas).',
     lengths: ['200 cm', '250 cm'],
     variants: {
       '6': { '200 cm': 54165040464195, '250 cm': 54165040529731 },
