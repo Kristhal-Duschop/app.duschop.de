@@ -118,7 +118,7 @@
                     var badges = [];
                     if (p.bestseller) badges.push({ type: 'perfect', text: 'Bestseller' });
                     badges.push({ type: 'match', text: 'Glas ' + state.glass + ' mm' });
-                    if (p.gapMin != null && p.gapMax != null) badges.push({ text: p.gapMin + '–' + p.gapMax + ' mm Spalt' });
+                    if (p.gapMin != null && p.gapMax != null) badges.push({ text: p.gapLabel || (p.gapMin + '–' + p.gapMax + ' mm Spalt') });
                     return {
                         product: {
                             title: p.name + (p.artNr ? ' · Art.Nr. ' + p.artNr : ''),

@@ -108,11 +108,15 @@
     handle: 'duschdichtung-viertelkreis-gebogen-rinnenform-6-8-mm-glas',
     image: 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/3249geb2.jpg',
     glass: [6, 8],
-    gapMin: 8, gapMax: 15,
+    // Nur zwei Einbauzustaende, dazwischen (8 bis 13 mm) passt sie nicht:
+    // gekuerzt etwa 7 mm, volle Lippe 14 bis 15 mm (Thomas, 23.12.2026).
+    gapMin: 6, gapMax: 15,
+    gapRanges: [[6, 7], [14, 15]],
+    gapLabel: 'ca. 7 oder 14–15 mm Spalt',
     form: 'viertelkreis',
     priceFrom: 59.90,
     bestseller: false,
-    desc: 'Premium-Dichtung in Rinnenform mit doppelter Lippe (kurz & lang). Individuell kürzbar für verschiedene Spaltmaße.',
+    desc: 'Premium-Dichtung in Rinnenform mit langer Lippe für 14 bis 15 mm Spalt, gekürzt für etwa 7 mm. Werte dazwischen deckt sie nicht ab.',
     lengths: 'ca. 98,5 cm (vorgebogen)',
     variants: {
       '6': 52830788190531,
@@ -220,7 +224,8 @@
             if (state.glass != null && p.glass && p.glass.indexOf(parseInt(state.glass)) === -1) return false;
             if (state.form && p.form && p.form.indexOf(state.form) === -1) return false;
             if (includeGap !== false && state.gap != null && p.gapMin != null && p.gapMax != null) {
-                if (state.gap < p.gapMin || state.gap > p.gapMax) return false;
+                var ranges = p.gapRanges || [[p.gapMin, p.gapMax]];
+                if (!ranges.some(function (r) { return state.gap >= r[0] && state.gap <= r[1]; })) return false;
             }
             return true;
         });
