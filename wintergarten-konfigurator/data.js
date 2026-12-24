@@ -9,14 +9,13 @@
     handle: 'schiebeturdichtung-uberlappungsdichtung-aus-polycarbonat-senkrecht-mit-90-lippe-hochtransparent-art-nr-s004-1',
     image: 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/D929273D-313A-4758-9264-E5FEB1362C0C.png?v=1772736078',
     type: '90',
-    glass: [6, 8, 10],
+    glass: [8, 10],
     priceFrom: 27.90,
     bestseller: true,
     desc: 'Vielseitige \u00dcberlappungsdichtung mit PC-Lippe in verschiedenen Lippenbreiten (6\u201330 mm). Ideal f\u00fcr Schiebeelemente im Wintergarten.',
     lipWidths: '6, 10, 14, 22, 30 mm',
     lengths: ['200 cm', '250 cm'],
     variants: {
-      '6': { '200 cm': 52830748016963 },
       '8': { '200 cm': 52830748082499, '250 cm': 52830748115267 },
       '10': { '200 cm': 52830748279107, '250 cm': 52830748311875 }
     }

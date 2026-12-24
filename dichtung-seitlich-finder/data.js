@@ -290,18 +290,18 @@
     sortType: 'ueberlappung',
     handle: 'schiebeturdichtung-uberlappungsdichtung-aus-polycarbonat-senkrecht-mit-90-lippe-hochtransparent-art-nr-s004-1',
     image: 'https://cdn.shopify.com/s/files/1/0936/3439/6483/files/D929273D-313A-4758-9264-E5FEB1362C0C.png',
-    glass: [6, 8, 10],
+    glass: [8, 10],
     application: ['glas-glas'],
     doorType: ['dreh', 'schiebe'],
     arrangement: ['ueberlappend'],
-    gapMin: 6,
-    gapMax: 22,
+    gapMin: 7,
+    gapMax: 31,
+    gapByGlass: { 8: [[14, 16], [27, 31]], 10: [[7, 25]] },
     priceFrom: 27.90,
     bestseller: false,
     desc: 'Hochtransparente Polycarbonat-\u00dcberlappungsdichtung mit 90\u00b0-Lippe. Kaum sichtbar am Glas. Auch f\u00fcr 10 mm.',
     lengths: ['200 cm', '250 cm'],
     variants: {
-      '6': { '200 cm': 52830748016963 },
       '8': { '200 cm': 52830748082499 },
       '10': { '200 cm': 52830748213571 }
     }
@@ -448,6 +448,9 @@
                 // S003A2: bei 6 und 8 mm Glas nur bis 6 mm Spalt (Thomas, 24.12.2026).
                 var gapMax = (p.gapMaxByGlass && p.gapMaxByGlass[state.glass]) || p.gapMax;
                 if (state.gap < p.gapMin || state.gap > gapMax) return false;
+                // S004: Spalt je Glasdicke, bei 8 mm Glas ab 27 mm die 30-mm-Lippe kürzen (Thomas, 24.12.2026).
+                var ranges = p.gapByGlass && p.gapByGlass[state.glass];
+                if (ranges && !ranges.some(function (r) { return state.gap >= r[0] && state.gap <= r[1]; })) return false;
             }
             return true;
         });
