@@ -405,7 +405,7 @@
   { id: '2x008BW', name: 'Magnetdichtung 2x008BW 180° breiter Magnetstreifen', artNr: '2x008BW', handle: '180-duschdichtung-2-er-set-mit-magnetleiste-art-nr-008bw', glass: [6,8], application: ['glas-glas'], doorType: ['dreh'], arrangement: ['fluchtend'], gapMin: 18, gapMax: 22, priceFrom: 39.90, desc: 'Magnetdichtung 180° fluchtend, breiter Magnetstreifen, 2er-Set.' },
   { id: '6092', name: 'Magnetdichtung 6092 180° fluchtend schmaler Magnetstreifen', artNr: '6092', handle: 'magnetdichtung-180-2-er-set-fur-6-und-8-mm-glasdicke-art-nr-6092', glass: [6,8,10], application: ['glas-glas'], doorType: ['dreh'], arrangement: ['fluchtend'], gapMin: 17, gapMax: 23, priceFrom: 39.90, desc: 'Magnetdichtung 180° fluchtend, schmaler Magnetstreifen, für 6/8/10 mm Glas.' },
   { id: '6042-6092', name: 'Magnetdichtung 6042/6092 90° Pendeltür', artNr: '6042/6092', handle: 'magnetische-dichtung-fur-pendelturen-in-90-position-zu-festem-glasteil-einzeln-oder-als-2-er-set-art-nr-6042', glass: [6,8], application: ['glas-glas'], doorType: ['dreh'], arrangement: ['fluchtend'], gapMin: 18, gapMax: 20, priceFrom: 39.90, desc: 'Magnetdichtung 90° für Pendeltüren am festen Glasteil, einzeln oder als 2er-Set.' },
-  { id: 'S003A2', name: 'Polycarbonat-Fugendichtung S003A2 180°', artNr: 'S003A2', handle: 'glastur-fugendichtung-glas-glas-180-aus-polycarbonat-hochtransparent-glasklar-art-nr-s003a2', glass: [6,8,10], application: ['glas-glas'], doorType: ['dreh'], arrangement: ['fluchtend'], gapMin: 3, gapMax: 10, priceFrom: 27.90, desc: 'Polycarbonat 180° fluchtend, harter Streifen, hochtransparent.' },
+  { id: 'S003A2', name: 'Polycarbonat-Fugendichtung S003A2 180°', artNr: 'S003A2', handle: 'glastur-fugendichtung-glas-glas-180-aus-polycarbonat-hochtransparent-glasklar-art-nr-s003a2', glass: [6,8,10], application: ['glas-glas'], doorType: ['dreh'], arrangement: ['fluchtend'], gapMin: 3, gapMax: 10, gapMaxByGlass: { 6: 6, 8: 6 }, priceFrom: 27.90, desc: 'Polycarbonat 180° fluchtend, harter Streifen, hochtransparent.' },
   // 135°-Paare: dieser Finder fragt nur fluchtend/ueberlappend ab, sie gehoeren in den Magnetdichtung-Finder (23.12.2026)
   { id: '6052-6062-135', name: 'Magnetdichtung 6052/6062 135° Fünfeckdusche', artNr: '6052/6062', handle: 'magnetdichtung-135-2-er-set-fur-funfeckduschen-fur-6-und-8-mm-glasdicke-art-nr-6052-6062', glass: [6,8], application: ['glas-glas'], doorType: ['dreh'], arrangement: ['winkel-135'], gapMin: 14, gapMax: 18, priceFrom: 39.90, desc: 'Magnetdichtungs-Paar 135° für Fünfeckduschen, 2x 67,5° fluchtend.' },
   { id: '5050', name: 'Anschlagdichtung 5050 Glas-Glas 90°', artNr: '5050', handle: 'tur-anschlagdichtung-glas-glas-90-fur-6-und-8-mm-universal-art-nr-5050', glass: [6,8], application: ['glas-glas'], doorType: ['dreh'], arrangement: ['fluchtend'], gapMin: 4, gapMax: 8, priceFrom: 27.90, desc: 'Anschlagdichtung 90° Glas-Glas ohne Magnet, für 6/8 mm Glas.' },
@@ -445,7 +445,9 @@
             if (state.door && p.doorType && p.doorType.indexOf(state.door) === -1) return false;
             if (state.arrangement && p.arrangement && p.arrangement.indexOf(state.arrangement) === -1) return false;
             if (includeGap !== false && state.gap != null && p.gapMin != null && p.gapMax != null) {
-                if (state.gap < p.gapMin || state.gap > p.gapMax) return false;
+                // S003A2: bei 6 und 8 mm Glas nur bis 6 mm Spalt (Thomas, 24.12.2026).
+                var gapMax = (p.gapMaxByGlass && p.gapMaxByGlass[state.glass]) || p.gapMax;
+                if (state.gap < p.gapMin || state.gap > gapMax) return false;
             }
             return true;
         });
