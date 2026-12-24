@@ -361,7 +361,7 @@
     application: ['glas-glas'],
     doorType: ['dreh', 'schiebe'],
     arrangement: ['ueberlappend'],
-    gapMin: 17,
+    gapMin: 13,
     gapMax: 22,
     priceFrom: 27.90,
     bestseller: false,
