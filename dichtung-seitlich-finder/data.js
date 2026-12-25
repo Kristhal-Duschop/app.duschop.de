@@ -317,11 +317,11 @@
     application: ['glas-glas'],
     doorType: ['schiebe'],
     arrangement: ['ueberlappend'],
-    gapMin: 8,
+    gapMin: 7,
     gapMax: 12,
     priceFrom: 27.90,
     bestseller: false,
-    desc: '\u00dcberlappungsdichtung speziell f\u00fcr Schiebet\u00fcren. F\u00fcr 6 und 8 mm Glas.',
+    desc: '\u00dcberlappungsdichtung speziell f\u00fcr Schiebet\u00fcren. F\u00fcr 6 und 8 mm Glas. Bei 7 mm die Lippe auf 6 mm k\u00fcrzen.',
     lengths: ['200 cm', '250 cm'],
     variants: {
       '6': { '200 cm': 52830790910275 },
